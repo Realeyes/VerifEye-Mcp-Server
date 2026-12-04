@@ -1,6 +1,6 @@
 # VerifEye MCP Server
 
-The VerifEye MCP Server is a remotely hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server from [Realeyes](https://realeyes.ai/). It exposes the VerifEye Face API as tools an AI assistant can call: analyze a face for apparent age and gender plus momentary emotions and attention (Identify), onboard a face so the same person is identified later (Onboard), compare an image against one onboarded face (Compare), and manage the collections onboarded faces live in.
+The VerifEye MCP Server is a remotely hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server from [Realeyes](https://realeyes.ai/). It exposes the VerifEye Face API as tools an AI assistant can call: analyze a face for apparent age plus momentary emotions and attention (Identify), onboard a face so the same person is identified later (Onboard), compare an image against one onboarded face (Compare), and manage the collections onboarded faces live in.
 
 The server is hosted by Realeyes, so there is nothing to install or run. This repository holds its public listing metadata for MCP registries: [`server.json`](server.json).
 
@@ -55,7 +55,7 @@ The image links are placeholders: use a link to your own image. Prompts 2 to 5 b
 
 | # | Prompt | What happens |
 |---|--------|--------------|
-| 1 | "Estimate the apparent age and gender of the face in https://example.com/photos/visitor.jpg." | `verifeye_identify_face` analyzes the face and returns the estimates. Nothing is onboarded. |
+| 1 | "Estimate the apparent age of the face in https://example.com/photos/visitor.jpg." | `verifeye_identify_face` analyzes the face and returns the estimates. Nothing is onboarded. |
 | 2 | "Create a VerifEye collection called front-desk-visitors, then onboard the face in https://example.com/photos/visitor-1042.jpg into it with the external key visitor-1042." | `verifeye_create_collection` creates the collection, and `verifeye_onboard_face` stores the face template with that key. Onboarding stores biometric data: see [Biometric data and consent](#biometric-data-and-consent). |
 | 3 | "Is the person in https://example.com/photos/today.jpg already in my front-desk-visitors collection?" | `verifeye_identify_face` with that collection answers `Existing`, with the `faceId` and the key, when the photo shows the person onboarded in prompt 2, and `NotExisting` for anyone else. Nothing is onboarded. |
 | 4 | "Compare the face in https://example.com/photos/check-in.jpg with visitor-1042 in front-desk-visitors." | `verifeye_get_face_by_key` finds the `faceId`, and `verifeye_compare_face` returns the similarity and VerifEye's `isMatch` verdict. |
@@ -97,7 +97,7 @@ What VerifEye keeps: unless your account has asked VerifEye not to, when `verife
 
 - `verifeye_onboard_face` stores a face template that is kept until it is deleted or its retention ends, 365 days after its last use unless another retention is set.
 - `verifeye_delete_face`, `verifeye_reset_collection` and `verifeye_delete_collection` destroy face templates permanently.
-- Age is an apparent-age estimate, not a legal proof of age. Gender is a demographic estimate, not a self-declared identity attribute. A face match is evidence of similarity, not an identity check on its own.
+- Age is an apparent-age estimate, not a legal proof of age. A face match is evidence of similarity, not an identity check on its own.
 - Tool calls run as your VerifEye account and count against your account's usage limits.
 
 ## Links
