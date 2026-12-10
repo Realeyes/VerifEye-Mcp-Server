@@ -45,13 +45,13 @@ Start the server from the **MCP: List Servers** command, then sign in when the b
 
 Once the server is connected and you have signed in, ask in plain language and the assistant picks the tools.
 
-**Give the image.** The image tools take a public URL of a JPEG or PNG image, which VerifEye fetches itself. In ChatGPT, an image attached to the conversation can be passed to a tool as well. In the Claude app and ChatGPT, `verifeye_pick_image` shows an image picker in the conversation, where you choose a file, paste an image, or take a photo where the host allows the camera; the image goes from your browser straight to VerifEye storage. In other clients an image attached to the conversation cannot be passed to a tool, so put the image somewhere reachable and give the assistant that link. Prefer a pre-signed link that expires in minutes to a durably public URL. Where the server offers `verifeye_get_upload_url` and your client can make HTTPS requests of its own, the client can upload the image instead. Image requirements: [documentation](https://verifeye-docs.realeyes.ai/verifeye-apis/image-requirements/).
+**Give the image.** The image tools take a public URL of a JPEG or PNG image, which VerifEye fetches itself. In ChatGPT, an image attached to the conversation can be passed to a tool as well. In the Claude app, `verifeye_pick_image` shows an image picker in the conversation, where you choose a file, paste an image, or take a photo where the host allows the camera; the image goes from your browser straight to VerifEye storage. In other clients an image attached to the conversation cannot be passed to a tool, so put the image somewhere reachable and give the assistant that link. Prefer a pre-signed link that expires in minutes to a durably public URL. Where the server offers `verifeye_get_upload_url` and your client can make HTTPS requests of its own, the client can upload the image instead. In ChatGPT, VerifEye offers twelve of its tools: not Onboard, the image picker or the upload form. Image requirements: [documentation](https://verifeye-docs.realeyes.ai/verifeye-apis/image-requirements/).
 
 **Choose the region.** Every call runs in the EU (`eu`) unless you ask for the US (`us`). Collections are per region, so ask for the same region each time you work with a collection.
 
 ### Example prompts
 
-The image links are placeholders: use a link to your own image. Prompts 2 to 5 build on each other and use the collection and the face that prompt 2 creates.
+The image links are placeholders: use a link to your own image. Prompts 2 to 5 build on each other and use the collection and the face that prompt 2 creates. In ChatGPT, which is not offered `verifeye_onboard_face`, prompt 1 works as written; run the series from prompt 2 on in the Claude app or another client.
 
 | # | Prompt | What happens |
 |---|--------|--------------|
@@ -70,7 +70,7 @@ Every tool takes `region` (`eu` or `us`, `eu` by default), which selects where t
 | Tool | What it does | Stores or destroys data |
 |------|--------------|-------------------------|
 | `verifeye_identify_face` | Analyzes the face(s) in an image, and identifies them against a collection if you name one | No |
-| `verifeye_onboard_face` | Onboards the face(s) in an image into a collection so the person is identified later | **Stores a face template** |
+| `verifeye_onboard_face` | Onboards the face(s) in an image into a collection so the person is identified later; not offered in ChatGPT | **Stores a face template** |
 | `verifeye_compare_face` | Compares the face(s) in an image against one onboarded face | No |
 | `verifeye_delete_face` | Deletes one onboarded face | **Irreversible** |
 | `verifeye_list_collections` | Lists the collections on the account, or checks whether one exists | No |
@@ -82,8 +82,8 @@ Every tool takes `region` (`eu` or `us`, `eu` by default), which selects where t
 | `verifeye_get_face_by_key` | Finds an onboarded face by your own identifier | No |
 | `verifeye_set_face_key` | Attaches your own identifier to an onboarded face | Replaces the face's previous key |
 | `verifeye_delete_face_key` | Removes your identifier from an onboarded face | Loses the way of finding the face by your identifier |
-| `verifeye_get_upload_url` | Hands back a short-lived form for uploading one image | No |
-| `verifeye_pick_image` | Shows an image picker in the conversation, in the Claude app and ChatGPT | No |
+| `verifeye_get_upload_url` | Hands back a short-lived form for uploading one image; not offered in ChatGPT | No |
+| `verifeye_pick_image` | Shows an image picker in the conversation, in the Claude app; not offered in ChatGPT | No |
 
 The last column is about what a call changes on your account. Apart from that, VerifEye keeps the image a face template is created from: see [Biometric data and consent](#biometric-data-and-consent).
 
